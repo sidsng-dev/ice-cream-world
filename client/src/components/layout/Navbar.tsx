@@ -7,7 +7,7 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../context/useCart";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,12 +15,12 @@ const Navbar = () => {
   const { cartCount } = useCart();
 
   const navLinks = [
-    { label: "Home", href: "/" },
     { label: "Menu", href: "/menu" },
-    { label: "Flavours", href: "/menu" },
-    { label: "Offers", href: "/#offers" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Build", href: "/build" },
+    { label: "Drops", href: "/drops" },
+    { label: "Pairings", href: "/pairings" },
+    { label: "Gifts", href: "/gift" },
+    { label: "Events", href: "/events" },
   ];
 
   return (
@@ -29,10 +29,10 @@ const Navbar = () => {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d94f70] text-[11px] font-bold text-white">ICW</span>
-          <h1 className="display-font text-[21px] leading-none text-[#1d1d18]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#a33c55] text-[11px] font-bold text-white">ICW</span>
+          <span className="display-font text-[21px] leading-none text-[#1d1d18]">
             Ice Cream World
-          </h1>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -41,7 +41,7 @@ const Navbar = () => {
             <Link
               key={link.label}
               to={link.href}
-              className="text-[13px] font-semibold text-[#5d5b53] transition-colors duration-200 hover:text-[#d94f70]"
+              className="text-[13px] font-semibold text-[#5d5b53] transition-colors duration-200 hover:text-[#a33c55]"
             >
               {link.label}
             </Link>
@@ -78,7 +78,7 @@ const Navbar = () => {
             <ShoppingCart size={20} />
 
             {/* Dynamic Cart Count */}
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#d94f70] text-[10px] font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#a33c55] text-[10px] font-bold text-white">
               {cartCount}
             </span>
           </Link>
@@ -114,7 +114,7 @@ const Navbar = () => {
                 key={link.label}
                 to={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#c64b70]"
+                className="rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#a33c55]"
               >
                 {link.label}
               </Link>
@@ -125,7 +125,7 @@ const Navbar = () => {
           <Link
             to="/cart"
             onClick={() => setIsMenuOpen(false)}
-            className="mt-3 flex items-center justify-between rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#c64b70]"
+            className="mt-3 flex items-center justify-between rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#a33c55]"
           >
             <span className="flex items-center gap-2">
               <ShoppingCart size={18} />
@@ -143,7 +143,7 @@ const Navbar = () => {
             onClick={() => setIsMenuOpen(false)}
             className="mt-4 block w-full rounded-full bg-[#c64b70] py-3 text-center font-semibold text-white transition hover:bg-[#a83f60]"
           >
-            Order Now 🍦
+            Order Now
           </Link>
         </div>
       )}

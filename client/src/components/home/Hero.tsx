@@ -23,12 +23,19 @@ const Hero = () => {
             and just enough indulgence.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <div className="mt-9 flex flex-wrap items-center gap-6">
             <Link
               to="/menu"
               className="group inline-flex items-center gap-3 border-b border-[#1d1d18] pb-2 text-sm font-bold text-[#1d1d18]"
             >
-              Explore the menu
+              Explore flavours
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              to="/build"
+              className="group inline-flex items-center gap-3 border-b border-[#c64b70] pb-2 text-sm font-bold text-[#84364f]"
+            >
+              Build a box
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <span className="text-xs text-[#8a8679]">Kolkata delivery · 4–6 pm</span>

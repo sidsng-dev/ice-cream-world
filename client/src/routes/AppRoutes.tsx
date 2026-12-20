@@ -9,6 +9,14 @@ import Cart from "../pages/Cart";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import About from "../pages/About";
+import Build from "../pages/Build";
+import Drops from "../pages/Drops";
+import Pairings from "../pages/Pairings";
+import Gift from "../pages/Gift";
+import Club from "../pages/Club";
+import Events from "../pages/Events";
+import Counter from "../pages/Counter";
+import Admin from "../pages/Admin";
 
 const AppRoutes = () => {
   return (
@@ -30,7 +38,22 @@ const AppRoutes = () => {
         <Route path="/register" element={<Register />} />
 
         <Route path="/about" element={<About />} />
+
+        <Route path="/build" element={<Build />} />
+
+        <Route path="/drops" element={<Drops />} />
+
+        <Route path="/pairings" element={<Pairings />} />
+
+        <Route path="/gift" element={<Gift />} />
+
+        <Route path="/club" element={<Club />} />
+
+        <Route path="/events" element={<Events />} />
+
+        <Route path="/admin" element={<Admin />} />
       </Route>
+      <Route path="/counter" element={<Counter />} />
     </Routes>
   );
 };

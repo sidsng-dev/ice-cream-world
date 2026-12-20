@@ -16,7 +16,7 @@ const CategoryCard = ({
 }: CategoryCardProps) => {
   return (
     <Link to={to} className="group flex min-w-0 flex-col items-start border-r border-[#e6e1d5] px-4 py-5 text-left transition-colors last:border-r-0 hover:bg-[#f8f5ec] sm:px-5">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#dfd5c1] text-2xl grayscale-[20%]">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#dfd5c1] text-[#84364f] transition-colors group-hover:bg-[#faeaef]">
         {icon}
       </div>
 

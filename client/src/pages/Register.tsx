@@ -1,8 +1,12 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, UserPlus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
+import { useCart } from "../context/useCart";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { mergeGuestCart } = useCart();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,8 +18,9 @@ const Register = () => {
 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -36,8 +41,8 @@ const Register = () => {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must contain at least 6 characters.");
+    if (password.length < 10) {
+      setError("Password must contain at least 10 characters.");
       return;
     }
 
@@ -46,9 +51,20 @@ const Register = () => {
       return;
     }
 
-    setNotice(
-      "Your details look good. Account creation isn't connected yet, but you can keep exploring the menu.",
-    );
+    setSubmitting(true);
+    try {
+      const { user } = await apiRequest<{ user: { id: string } }>("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({ name, email, password }),
+      });
+      await mergeGuestCart(user.id);
+      setNotice("Your account is ready. Your saved scoops are here.");
+      navigate("/cart");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Account creation failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -69,7 +85,7 @@ const Register = () => {
             </div>
 
             <h1 className="display-font mt-5 text-4xl text-[#1d1d18]">
-              Create Account
+              {submitting ? "Creating account…" : "Create Account"}
             </h1>
 
             <p className="mt-2 text-sm text-[#68665d]">

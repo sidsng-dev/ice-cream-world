@@ -34,7 +34,7 @@ const FeaturedProducts = () => {
           {/* View All */}
           <Link
             to="/menu"
-            className="w-fit border-b border-[#c64b70] pb-2 text-sm font-bold text-[#c64b70] transition hover:text-[#a83f60]"
+            className="w-fit border-b border-[#a33c55] pb-2 text-sm font-bold text-[#a33c55] transition hover:text-[#84364f]"
           >
             View All Flavours →
           </Link>

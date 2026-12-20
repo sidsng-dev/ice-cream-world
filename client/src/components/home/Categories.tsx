@@ -1,35 +1,36 @@
+import { Cherry, Cookie, IceCreamCone, Milk, Sparkles } from "lucide-react";
 import CategoryCard from "./CategoryCard";
 
 const categories = [
   {
     name: "All flavours",
-    icon: "🍨",
+    icon: <IceCreamCone size={21} strokeWidth={1.6} />,
     description: "The whole cabinet",
     category: "All",
   },
   {
     name: "Classic",
-    icon: "🍧",
+    icon: <Milk size={21} strokeWidth={1.6} />,
     description: "Old-school comforts",
     category: "Classic",
   },
   {
     name: "Chocolate",
-    icon: "🍫",
+    icon: <Cookie size={21} strokeWidth={1.6} />,
     description: "For the cocoa fans",
     category: "Chocolate",
   },
   {
     name: "Fruit",
-    icon: "🍓",
+    icon: <Cherry size={21} strokeWidth={1.6} />,
     description: "Bright & seasonal",
     category: "Fruit",
   },
   {
     name: "Something special",
-    icon: "🫐",
+    icon: <Sparkles size={21} strokeWidth={1.6} />,
     description: "A little unexpected",
-    category: "Special",
+    category: "Small batch",
   },
 ];
 

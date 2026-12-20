@@ -5,7 +5,12 @@ export interface Product {
   description: string;
   price: number;
   rating: number;
-  emoji: string;
   image: string;
   isPopular?: boolean;
+  tastingNotes?: string;
+  baseType?: string;
+  dietary?: string[];
+  allergens?: string[];
+  stock?: number;
+  status?: "available" | "low_stock" | "seasonal_pause";
 }

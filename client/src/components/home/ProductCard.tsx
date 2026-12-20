@@ -1,7 +1,7 @@
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../context/useCart";
 import type { Product } from "../../types/product";
 
 interface ProductCardProps {
@@ -16,7 +16,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     <article className="group overflow-hidden border border-[#e4dfd2] bg-[#fbfaf7] transition-all duration-300 hover:-translate-y-1 hover:border-[#cfc4ad]">
 
       {/* Product Image */}
-      <div className="relative h-64 overflow-hidden bg-[#eee8dc]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#eee8dc]">
         <Link
           to={`/product/${product.id}`}
           className="absolute inset-0"
@@ -28,8 +28,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
           {product.isPopular && (
-            <span className="absolute left-4 top-4 z-10 bg-[#d94f70] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
-              Popular
+            <span className="absolute left-4 top-4 z-10 bg-[#fbfaf7] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#84364f]">
+              Small batch
             </span>
           )}
         </Link>
@@ -64,6 +64,21 @@ const ProductCard = ({ product }: ProductCardProps) => {
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
           {product.description}
         </p>
+        {product.tastingNotes && (
+          <p className="mt-3 text-xs leading-5 text-[#68665d]">{product.tastingNotes}</p>
+        )}
+        {product.dietary && product.dietary.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {product.dietary.map((tag) => (
+              <span key={tag} className="border border-[#dfd5c1] px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#5d5b53]">{tag}</span>
+            ))}
+          </div>
+        )}
+        {product.allergens && (
+          <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-[#84364f]">
+            {product.allergens.length ? `Contains ${product.allergens.join(", ")}` : "No listed allergens"}
+          </p>
+        )}
 
         {/* Rating */}
         <div className="mt-4 flex items-center gap-1">
@@ -92,10 +107,11 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <button
             type="button"
             onClick={() => addToCart(product)}
-            className="flex items-center gap-2 bg-[#c64b70] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
+            disabled={product.stock === 0}
+            className="flex items-center gap-2 bg-[#c64b70] px-4 py-2.5 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#a83f60] disabled:cursor-not-allowed disabled:bg-[#d9d4c8] disabled:text-[#68665d]"
           >
             <ShoppingCart size={17} />
-            Add
+            {product.stock === 0 ? "Sold out" : "Add"}
           </button>
 
         </div>

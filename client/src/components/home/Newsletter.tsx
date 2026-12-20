@@ -1,21 +1,28 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { ArrowRight, Mail } from "lucide-react";
+import { apiRequest } from "../../lib/api";
 
 const Newsletter = () => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (!email.trim()) {
-      setMessage("Please enter your email address.");
-      return;
+    setSubmitting(true);
+    setMessage("");
+    try {
+      const result = await apiRequest<{ message: string }>("/api/newsletter", {
+        method: "POST",
+        body: JSON.stringify({ email }),
+      });
+      setMessage(result.message);
+      setEmail("");
+    } catch (requestError) {
+      setMessage(requestError instanceof Error ? requestError.message : "The signup could not be saved.");
+    } finally {
+      setSubmitting(false);
     }
-
-    setMessage(
-      "Thanks for your interest — newsletter sign-ups aren't available just yet.",
-    );
   };
 
   return (
@@ -34,8 +41,8 @@ const Newsletter = () => {
         </h2>
 
         <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-pink-100 sm:text-base">
-          Subscribe to receive new flavour launches, exclusive offers and
-          delicious updates from Ice Cream World.
+          Join the local scoop-shop list for new flavours and offers. Email
+          delivery is not connected in this demo.
         </p>
 
         <form
@@ -60,7 +67,7 @@ const Newsletter = () => {
             type="submit"
             className="flex items-center justify-center gap-2 bg-[#c64b70] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#a83f60]"
           >
-            Subscribe
+            {submitting ? "Saving…" : "Subscribe"}
             <ArrowRight size={17} />
           </button>
         </form>
@@ -71,9 +78,7 @@ const Newsletter = () => {
           </p>
         )}
 
-        <p className="mt-5 text-xs text-pink-100">
-          No spam. Just the occasional note from us.
-        </p>
+        <p className="mt-5 text-xs text-pink-100">Your address is saved locally, not sent to an email service.</p>
       </div>
     </section>
   );

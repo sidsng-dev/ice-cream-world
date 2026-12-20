@@ -40,7 +40,7 @@ const TestimonialCard = ({
 
       {/* Customer */}
       <div className="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#faeaef] text-xs font-bold tracking-wide text-[#c64b70]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#faeaef] text-xs font-bold tracking-wide text-[#84364f]">
           {avatar}
         </div>
 

@@ -9,18 +9,40 @@ import {
   ShoppingBag,
   Star,
 } from "lucide-react";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import { products } from "../data/products";
+import { apiRequest, flavorToProduct, type Flavor } from "../lib/api";
+import type { Product } from "../types/product";
 import Toast from "../components/common/Toast";
 import ProductCard from "../components/home/ProductCard";
 
 const ProductDetails = () => {
   const { addToCart } = useCart();
   const { id } = useParams();
-  const product = products.find((item) => item.id === Number(id));
+  const [product, setProduct] = useState<Product | undefined>();
   const [quantity, setQuantity] = useState(1);
   const [showToast, setShowToast] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<Flavor[]>("/api/flavors")
+      .then((flavors) => {
+        const flavor = flavors.find((item) => item.id === Number(id));
+        if (!flavor) {
+          setLoadError("We couldn't find that flavour.");
+          return;
+        }
+        if (active) setProduct(flavorToProduct(flavor));
+      })
+      .catch((requestError: unknown) => {
+        if (active) setLoadError(requestError instanceof Error ? requestError.message : "The flavor details could not load.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   useEffect(() => {
     if (!showToast) return;
@@ -32,10 +54,10 @@ const ProductDetails = () => {
     return (
       <div className="flex min-h-[65vh] flex-col items-center justify-center bg-[#fbfaf7] px-5 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
-          Not in the cabinet
+          {loadError ? "Not in the cabinet" : "From today’s cabinet"}
         </p>
         <h1 className="display-font mt-3 text-4xl text-[#1d1d18]">
-          We couldn't find that flavour.
+          {loadError || "Finding your flavor…"}
         </h1>
         <Link
           to="/menu"
@@ -105,6 +127,15 @@ const ProductDetails = () => {
                 {product.description} Churned fresh and packed cold, ready for
                 a quiet treat or a table full of friends.
               </p>
+              {product.tastingNotes && (
+                <p className="mt-4 text-sm text-[#5d5b53]"><span className="font-semibold">Tasting notes</span> · {product.tastingNotes}</p>
+              )}
+              {product.allergens && (
+                <p className="mt-2 text-xs leading-5 text-[#84364f]"><span className="font-bold uppercase tracking-wide">Allergens</span> · {product.allergens.length ? product.allergens.join(", ") : "none listed"}</p>
+              )}
+              {product.status === "low_stock" && (
+                <p className="mt-3 text-xs font-semibold text-[#84364f]">A short run · {product.stock} portions left</p>
+              )}
 
               <div className="mt-8 border-y border-[#dfd9cb] py-5">
                 <div className="flex items-center justify-between gap-5">
@@ -132,7 +163,8 @@ const ProductDetails = () => {
                     </span>
                     <button
                       type="button"
-                      onClick={() => setQuantity((current) => current + 1)}
+                      onClick={() => setQuantity((current) => Math.min(20, current + 1))}
+                      disabled={quantity >= 20}
                       className="p-3 text-[#5d5b53] transition hover:bg-[#eee8dc]"
                       aria-label="Increase quantity"
                     >
@@ -145,14 +177,15 @@ const ProductDetails = () => {
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
+                  disabled={product.stock === 0}
                   onClick={() => {
                     addToCart(product, quantity);
                     setShowToast(true);
                   }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#c64b70] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#c64b70] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#a83f60] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShoppingBag size={17} />
-                  Add to bag
+                  {product.stock === 0 ? "Seasonal pause" : "Add to bag"}
                 </button>
                 <button
                   type="button"

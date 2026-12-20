@@ -1,18 +1,37 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../lib/api";
+import { useCart } from "../context/useCart";
 
 const Login = () => {
+  const navigate = useNavigate();
+  const { mergeGuestCart } = useCart();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setNotice(
-      "Sign-in isn't connected yet. You can still browse the menu and place an order.",
-    );
+    setError("");
+    setNotice("");
+    setSubmitting(true);
+    try {
+      const { user } = await apiRequest<{ user: { id: string } }>("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
+      await mergeGuestCart(user.id);
+      setNotice("You're signed in. Your saved scoops are ready.");
+      navigate("/cart");
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Sign-in failed.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -46,6 +65,11 @@ const Login = () => {
             Sign in to pick up where you left off.
           </p>
 
+          {error && (
+            <p role="alert" className="mt-6 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800">
+              {error}
+            </p>
+          )}
           {notice && (
             <p
               role="status"
@@ -108,7 +132,7 @@ const Login = () => {
               type="submit"
               className="w-full bg-[#c64b70] py-3.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
             >
-              Sign in
+              {submitting ? "Signing in…" : "Sign in"}
             </button>
           </form>
 

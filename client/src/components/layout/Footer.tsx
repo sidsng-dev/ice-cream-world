@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-[1.4fr_0.7fr_0.9fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d94f70] text-[10px] font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#a33c55] text-[10px] font-bold text-white">
                 ICW
               </span>
               <span className="display-font text-2xl">Ice Cream World</span>
@@ -29,6 +29,10 @@ const Footer = () => {
             <ul className="mt-5 space-y-3 text-sm text-[#b8b5aa]">
               <li><Link to="/" className="transition hover:text-white">Home</Link></li>
               <li><Link to="/menu" className="transition hover:text-white">The menu</Link></li>
+              <li><Link to="/drops" className="transition hover:text-white">Seasonal drops</Link></li>
+              <li><Link to="/club" className="transition hover:text-white">The Pint Club</Link></li>
+              <li><Link to="/events" className="transition hover:text-white">Events & catering</Link></li>
+              <li><Link to="/counter" className="transition hover:text-white">Live counter</Link></li>
               <li><Link to="/about" className="transition hover:text-white">Our story</Link></li>
               <li><Link to="/cart" className="transition hover:text-white">Your bag</Link></li>
             </ul>
