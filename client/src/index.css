@@ -1,1 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
+
 @import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #1d1d18;
+  background: #fbfaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fbfaf7;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #f1bbc8;
+  color: #1d1d18;
+}
+
+.display-font {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}

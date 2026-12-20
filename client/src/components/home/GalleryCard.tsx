@@ -13,7 +13,7 @@ const GalleryCard = ({
 }: GalleryCardProps) => {
   return (
     <article
-      className={`group relative overflow-hidden rounded-3xl ${
+      className={`group relative overflow-hidden ${
         size === "large" ? "md:row-span-2" : ""
       }`}
     >

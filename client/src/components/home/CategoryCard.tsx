@@ -12,12 +12,12 @@ const CategoryCard = ({
   description,
 }: CategoryCardProps) => {
   return (
-    <button className="group flex min-w-0 flex-col items-center rounded-2xl border border-pink-100 bg-white p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg sm:p-5">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-pink-50 text-3xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20 sm:text-4xl">
+    <button className="group flex min-w-0 flex-col items-start border-r border-[#e6e1d5] px-4 py-5 text-left transition-colors last:border-r-0 hover:bg-[#f8f5ec] sm:px-5">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#dfd5c1] text-2xl grayscale-[20%]">
         {icon}
       </div>
 
-      <h3 className="mt-4 text-sm font-bold text-gray-900 sm:text-base">
+      <h3 className="mt-4 text-sm font-bold text-[#1d1d18] sm:text-base">
         {name}
       </h3>
 

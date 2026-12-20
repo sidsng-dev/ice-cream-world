@@ -32,7 +32,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 lg:px-8">
+    <section className="border-b border-[#e8e4da] bg-[#fbfaf7] px-5 py-20 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Heading */}

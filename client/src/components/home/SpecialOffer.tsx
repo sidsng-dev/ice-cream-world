@@ -4,9 +4,9 @@ const SpecialOffer = () => {
   return (
     <section
       id="offers"
-      className="overflow-hidden bg-white px-5 py-16 sm:px-8 lg:px-8"
+      className="overflow-hidden border-b border-[#e8e4da] bg-[#fbfaf7] px-5 py-20 sm:px-8 lg:px-10"
     >
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-pink-600 px-6 py-12 sm:px-10 lg:px-16 lg:py-14">
+      <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#b84d63] px-6 py-12 sm:px-10 lg:px-16 lg:py-14">
 
         {/* Decorative circles */}
         <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/10" />

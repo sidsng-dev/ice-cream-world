@@ -38,7 +38,7 @@ const WhyChooseUs = () => {
   return (
     <section
       id="about"
-      className="bg-pink-50 px-5 py-16 sm:px-8 lg:px-8"
+      className="border-b border-[#e8e4da] bg-[#edf0e5] px-5 py-20 sm:px-8 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
 

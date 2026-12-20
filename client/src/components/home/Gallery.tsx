@@ -41,7 +41,7 @@ const galleryItems = [
 
 const Gallery = () => {
   return (
-    <section className="bg-pink-50 px-5 py-16 sm:px-8 lg:px-8">
+    <section className="border-b border-[#e8e4da] bg-[#f4efe3] px-5 py-20 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-600">

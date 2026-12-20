@@ -37,23 +37,22 @@ const Categories = () => {
   return (
     <section
       id="categories"
-      className="bg-white px-5 py-14 sm:px-8 lg:px-8"
+      className="border-b border-[#e8e4da] bg-[#fbfaf7] px-5 py-16 sm:px-8 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section Heading */}
-        <div className="mb-8 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-600">
-            Something for everyone
-          </p>
-
-          <h2 className="mt-2 text-3xl font-black text-gray-900 sm:text-4xl">
-            Explore Our Treats
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-500 sm:text-base">
-            From classic scoops to indulgent sundaes, discover
-            something delicious for every mood.
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
+              Something for everyone
+            </p>
+            <h2 className="display-font mt-2 text-4xl text-[#1d1d18] sm:text-5xl">
+              Browse by craving
+            </h2>
+          </div>
+          <p className="hidden max-w-sm text-sm leading-6 text-[#77746a] md:block">
+            Classics, new favourites, and a few things made for sharing.
           </p>
         </div>
 

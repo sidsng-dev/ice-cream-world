@@ -19,7 +19,7 @@ const Newsletter = () => {
 
   return (
     <section className="px-5 py-16 sm:px-8 lg:px-8">
-      <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-pink-600 px-6 py-12 text-center sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-5xl overflow-hidden bg-[#b84d63] px-6 py-12 text-center sm:px-10 lg:px-16">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-white">
           <Mail size={26} />
         </div>

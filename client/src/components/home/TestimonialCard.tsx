@@ -16,7 +16,7 @@ const TestimonialCard = ({
   avatar,
 }: TestimonialCardProps) => {
   return (
-    <article className="rounded-3xl border border-pink-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article className="border-t border-[#dcd7cb] pt-6">
       
       {/* Rating */}
       <div className="flex gap-1">

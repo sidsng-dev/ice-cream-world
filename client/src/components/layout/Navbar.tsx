@@ -24,32 +24,24 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-pink-100 bg-white/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#e8e4da] bg-[#fbfaf7]/95 backdrop-blur">
+      <nav className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-4 lg:px-10">
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <span className="text-3xl">🍦</span>
-
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-gray-900">
-              Ice Cream
-              <span className="text-pink-600"> World</span>
-            </h1>
-
-            <p className="hidden text-[9px] font-medium uppercase tracking-[0.2em] text-gray-400 sm:block">
-              Happiness in every scoop
-            </p>
-          </div>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d94f70] text-[11px] font-bold text-white">ICW</span>
+          <h1 className="display-font text-[21px] leading-none text-[#1d1d18]">
+            Ice Cream World
+          </h1>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
-              className="relative text-sm font-medium text-gray-700 transition-colors duration-200 hover:text-pink-600"
+              className="text-[13px] font-semibold text-[#5d5b53] transition-colors duration-200 hover:text-[#d94f70]"
             >
               {link.label}
             </Link>
@@ -63,7 +55,7 @@ const Navbar = () => {
           <button
             type="button"
             aria-label="Search"
-            className="rounded-full p-2 text-gray-700 transition hover:bg-pink-50 hover:text-pink-600"
+            className="rounded-full p-2 text-[#656359] transition hover:bg-[#eee8dc]"
           >
             <Search size={20} />
           </button>
@@ -72,7 +64,7 @@ const Navbar = () => {
           <Link
             to="/login"
             aria-label="Account"
-            className="rounded-full p-2 text-gray-700 transition hover:bg-pink-50 hover:text-pink-600"
+            className="rounded-full p-2 text-[#656359] transition hover:bg-[#eee8dc]"
           >
             <User size={20} />
           </Link>
@@ -81,12 +73,12 @@ const Navbar = () => {
           <Link
             to="/cart"
             aria-label="Shopping cart"
-            className="relative rounded-full p-2 text-gray-700 transition hover:bg-pink-50 hover:text-pink-600"
+            className="relative rounded-full p-2 text-[#656359] transition hover:bg-[#eee8dc]"
           >
             <ShoppingCart size={20} />
 
             {/* Dynamic Cart Count */}
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-pink-600 text-[10px] font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#d94f70] text-[10px] font-bold text-white">
               {cartCount}
             </span>
           </Link>
@@ -94,7 +86,7 @@ const Navbar = () => {
           {/* Order Now */}
           <Link
             to="/menu"
-            className="ml-2 rounded-full bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-700 hover:shadow-md"
+            className="ml-2 bg-[#1d1d18] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d94f70]"
           >
             Order Now
           </Link>
