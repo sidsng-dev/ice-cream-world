@@ -52,13 +52,13 @@ const Navbar = () => {
         <div className="hidden items-center gap-3 md:flex">
 
           {/* Search */}
-          <button
-            type="button"
-            aria-label="Search"
+          <Link
+            to="/menu"
+            aria-label="Search flavours"
             className="rounded-full p-2 text-[#656359] transition hover:bg-[#eee8dc]"
           >
             <Search size={20} />
-          </button>
+          </Link>
 
           {/* Account */}
           <Link
@@ -86,7 +86,7 @@ const Navbar = () => {
           {/* Order Now */}
           <Link
             to="/menu"
-            className="ml-2 bg-[#1d1d18] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d94f70]"
+            className="ml-2 bg-[#c64b70] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a83f60]"
           >
             Order Now
           </Link>
@@ -96,7 +96,7 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="rounded-lg p-2 text-gray-700 transition hover:bg-pink-50 md:hidden"
+          className="rounded-lg p-2 text-[#5d5b53] transition hover:bg-[#eee8dc] lg:hidden"
           aria-label="Toggle navigation menu"
         >
           {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -105,7 +105,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="border-t border-pink-100 bg-white px-5 py-5 shadow-lg md:hidden">
+        <div className="border-t border-[#e8e4da] bg-[#fbfaf7] px-5 py-5 shadow-lg lg:hidden">
 
           {/* Mobile Navigation */}
           <div className="flex flex-col gap-1">
@@ -114,7 +114,7 @@ const Navbar = () => {
                 key={link.label}
                 to={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-pink-50 hover:text-pink-600"
+                className="rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#c64b70]"
               >
                 {link.label}
               </Link>
@@ -125,14 +125,14 @@ const Navbar = () => {
           <Link
             to="/cart"
             onClick={() => setIsMenuOpen(false)}
-            className="mt-3 flex items-center justify-between rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-pink-50 hover:text-pink-600"
+            className="mt-3 flex items-center justify-between rounded-lg px-4 py-3 font-medium text-gray-700 transition hover:bg-[#faeaef] hover:text-[#c64b70]"
           >
             <span className="flex items-center gap-2">
               <ShoppingCart size={18} />
               Shopping Cart
             </span>
 
-            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-pink-600 px-1.5 text-xs font-bold text-white">
+            <span             className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#c64b70] px-1.5 text-xs font-bold text-white">
               {cartCount}
             </span>
           </Link>
@@ -141,7 +141,7 @@ const Navbar = () => {
           <Link
             to="/menu"
             onClick={() => setIsMenuOpen(false)}
-            className="mt-4 block w-full rounded-full bg-pink-600 py-3 text-center font-semibold text-white transition hover:bg-pink-700"
+            className="mt-4 block w-full rounded-full bg-[#c64b70] py-3 text-center font-semibold text-white transition hover:bg-[#a83f60]"
           >
             Order Now 🍦
           </Link>

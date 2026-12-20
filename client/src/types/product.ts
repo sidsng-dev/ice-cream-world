@@ -6,5 +6,6 @@ export interface Product {
   price: number;
   rating: number;
   emoji: string;
+  image: string;
   isPopular?: boolean;
 }

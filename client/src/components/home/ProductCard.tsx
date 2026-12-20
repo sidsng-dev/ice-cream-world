@@ -1,4 +1,5 @@
 import { Heart, ShoppingCart, Star } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import type { Product } from "../../types/product";
@@ -7,48 +8,41 @@ interface ProductCardProps {
   product: Product;
 }
 
-const productImages: Record<number, string> = {
-  1: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=700&q=85",
-  2: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=700&q=85",
-  3: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=700&q=85",
-  4: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=85",
-};
-
 const ProductCard = ({ product }: ProductCardProps) => {
   const { addToCart } = useCart();
+  const [isWishlisted, setIsWishlisted] = useState(false);
 
   return (
     <article className="group overflow-hidden border border-[#e4dfd2] bg-[#fbfaf7] transition-all duration-300 hover:-translate-y-1 hover:border-[#cfc4ad]">
 
       {/* Product Image */}
-      <Link
-        to={`/product/${product.id}`}
-        className="relative flex h-64 items-center justify-center overflow-hidden bg-[#eee8dc]"
-        aria-label={`View ${product.name}`}
-      >
-        {/* Popular Badge */}
-        {product.isPopular && (
-          <span className="absolute left-4 top-4 z-10 bg-[#d94f70] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
-            Popular
-          </span>
-        )}
-
-        {/* Wishlist */}
+      <div className="relative h-64 overflow-hidden bg-[#eee8dc]">
+        <Link
+          to={`/product/${product.id}`}
+          className="absolute inset-0"
+          aria-label={`View ${product.name}`}
+        >
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+          {product.isPopular && (
+            <span className="absolute left-4 top-4 z-10 bg-[#d94f70] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
+              Popular
+            </span>
+          )}
+        </Link>
         <button
           type="button"
-          onClick={(event) => event.preventDefault()}
-          aria-label={`Add ${product.name} to wishlist`}
-          className="absolute right-4 top-4 z-10 rounded-full bg-white p-2 text-gray-500 shadow-sm transition hover:text-pink-600"
+          onClick={() => setIsWishlisted((current) => !current)}
+          aria-pressed={isWishlisted}
+          aria-label={`${isWishlisted ? "Remove" : "Add"} ${product.name} ${isWishlisted ? "from" : "to"} wishlist`}
+          className="absolute right-4 top-4 z-10 rounded-full bg-white p-2 text-gray-500 shadow-sm transition hover:text-[#d94f70]"
         >
-          <Heart size={18} />
+          <Heart size={18} className={isWishlisted ? "fill-[#d94f70] text-[#d94f70]" : ""} />
         </button>
-
-        <img
-          src={productImages[product.id] ?? productImages[1]}
-          alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-        />
-      </Link>
+      </div>
 
       {/* Product Information */}
       <div className="p-5">
@@ -98,7 +92,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <button
             type="button"
             onClick={() => addToCart(product)}
-            className="flex items-center gap-2 border border-[#1d1d18] px-4 py-2.5 text-sm font-bold text-[#1d1d18] transition hover:bg-[#1d1d18] hover:text-white"
+            className="flex items-center gap-2 bg-[#c64b70] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
           >
             <ShoppingCart size={17} />
             Add

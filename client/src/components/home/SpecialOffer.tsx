@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const SpecialOffer = () => {
   return (
@@ -23,7 +24,7 @@ const SpecialOffer = () => {
               Weekend Special
             </div>
 
-            <h2 className="text-4xl font-black leading-tight text-white sm:text-5xl">
+            <h2 className="display-font text-4xl leading-tight text-white sm:text-6xl">
               Scoop More,
               <br />
               Save More!
@@ -34,14 +35,14 @@ const SpecialOffer = () => {
               when you order ₹499 or more this weekend.
             </p>
 
-            <button className="group mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-pink-600 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <Link to="/menu" className="group mt-7 inline-flex items-center gap-2 bg-[#fff9f0] px-6 py-3.5 text-sm font-bold text-[#c64b70] transition duration-300 hover:-translate-y-1">
               Grab The Offer
 
               <ArrowRight
                 size={18}
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </button>
+            </Link>
 
           </div>
 
@@ -51,11 +52,13 @@ const SpecialOffer = () => {
             <div className="absolute h-52 w-52 rounded-full bg-white/15 sm:h-64 sm:w-64" />
 
             <div className="relative z-10 text-center">
-              <div className="text-8xl sm:text-9xl">
-                🍓
-              </div>
+              <img
+                src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=85"
+                alt="Fresh strawberries"
+                className="mx-auto h-48 w-48 rounded-full object-cover sm:h-56 sm:w-56"
+              />
 
-              <div className="mt-[-15px] rounded-full bg-white px-6 py-3 shadow-xl">
+              <div className="relative z-10 mx-auto -mt-5 w-fit bg-white px-6 py-3 shadow-xl">
                 <span className="text-3xl font-black text-pink-600">
                   20%
                 </span>

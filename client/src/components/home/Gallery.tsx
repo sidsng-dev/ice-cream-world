@@ -44,12 +44,12 @@ const Gallery = () => {
     <section className="border-b border-[#e8e4da] bg-[#f4efe3] px-5 py-20 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-600">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
             Sweet moments
           </p>
 
-          <h2 className="mt-2 text-3xl font-black text-gray-900 sm:text-4xl">
-            A Little Taste of Happiness
+          <h2 className="display-font mt-2 text-4xl text-[#1d1d18] sm:text-5xl">
+            A little taste of the good stuff
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-gray-500 sm:text-base">

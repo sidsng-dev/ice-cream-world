@@ -2,229 +2,196 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  Check,
   Heart,
   Minus,
   Plus,
-  ShoppingCart,
+  ShoppingBag,
   Star,
 } from "lucide-react";
-
 import { useCart } from "../context/CartContext";
 import { products } from "../data/products";
 import Toast from "../components/common/Toast";
+import ProductCard from "../components/home/ProductCard";
 
 const ProductDetails = () => {
   const { addToCart } = useCart();
   const { id } = useParams();
-
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
-
+  const product = products.find((item) => item.id === Number(id));
   const [quantity, setQuantity] = useState(1);
   const [showToast, setShowToast] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // Automatically hide toast after 2.5 seconds
   useEffect(() => {
-    if (!showToast) {
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      setShowToast(false);
-    }, 2500);
-
+    if (!showToast) return;
+    const timer = setTimeout(() => setShowToast(false), 2500);
     return () => clearTimeout(timer);
   }, [showToast]);
 
-  // Product doesn't exist
   if (!product) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-pink-50 px-5">
-        <div className="text-center">
-          <div className="text-6xl">🍦</div>
-
-          <h1 className="mt-5 text-2xl font-black text-gray-900">
-            Product not found
-          </h1>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Sorry, we couldn't find that flavour.
-          </p>
-
-          <Link
-            to="/menu"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-pink-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-pink-700"
-          >
-            <ArrowLeft size={17} />
-            Back to Menu
-          </Link>
-        </div>
+      <div className="flex min-h-[65vh] flex-col items-center justify-center bg-[#fbfaf7] px-5 text-center">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
+          Not in the cabinet
+        </p>
+        <h1 className="display-font mt-3 text-4xl text-[#1d1d18]">
+          We couldn't find that flavour.
+        </h1>
+        <Link
+          to="/menu"
+          className="mt-7 inline-flex items-center gap-2 border-b border-[#1d1d18] pb-2 text-sm font-bold"
+        >
+          <ArrowLeft size={16} />
+          Back to the menu
+        </Link>
       </div>
     );
   }
 
-  return (
-    <div className="min-h-screen bg-pink-50 px-5 py-10 sm:px-8 lg:py-14">
+  const suggestions = products
+    .filter((item) => item.id !== product.id)
+    .slice(0, 4);
 
-      {/* Toast */}
+  return (
+    <div className="bg-[#fbfaf7]">
       {showToast && (
         <Toast
-          message={`${product.name} added to cart!`}
+          message={`${product.name} added to cart`}
           onClose={() => setShowToast(false)}
         />
       )}
 
-      <div className="mx-auto max-w-6xl">
+      <section className="px-5 py-8 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1180px]">
+          <Link
+            to="/menu"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#68665d] transition hover:text-[#a33c55]"
+          >
+            <ArrowLeft size={16} />
+            All flavours
+          </Link>
 
-        {/* Back to Menu */}
-        <Link
-          to="/menu"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-pink-600"
-        >
-          <ArrowLeft size={17} />
-          Back to Menu
-        </Link>
-
-        {/* Product Container */}
-        <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-sm lg:grid-cols-2">
-
-          {/* Product Image */}
-          <div className="relative flex min-h-[400px] items-center justify-center bg-pink-50 p-10">
-
-            {product.isPopular && (
-              <span className="absolute left-6 top-6 rounded-full bg-pink-600 px-4 py-2 text-xs font-bold text-white">
-                Popular
-              </span>
-            )}
-
-            <div className="text-[10rem] transition-transform duration-500 hover:scale-110">
-              {product.emoji}
-            </div>
-
-          </div>
-
-          {/* Product Information */}
-          <div className="p-7 sm:p-10">
-
-            {/* Category */}
-            <p className="text-sm font-bold uppercase tracking-wider text-pink-600">
-              {product.category}
-            </p>
-
-            {/* Name */}
-            <h1 className="mt-2 text-3xl font-black text-gray-900 sm:text-4xl">
-              {product.name}
-            </h1>
-
-            {/* Rating */}
-            <div className="mt-4 flex items-center gap-1">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star
-                  key={index}
-                  size={18}
-                  className={
-                    index < Math.round(product.rating)
-                      ? "fill-yellow-400 text-yellow-400"
-                      : "text-gray-200"
-                  }
-                />
-              ))}
-
-              <span className="ml-2 text-sm font-semibold text-gray-600">
-                {product.rating} / 5
-              </span>
-            </div>
-
-            {/* Description */}
-            <p className="mt-6 text-sm leading-7 text-gray-500 sm:text-base">
-              {product.description}
-            </p>
-
-            {/* Price */}
-            <div className="mt-7 border-t border-gray-100 pt-7">
-              <p className="text-3xl font-black text-gray-900">
-                ₹{product.price * quantity}
-              </p>
-
-              <p className="mt-1 text-xs text-gray-400">
-                ₹{product.price} per scoop
-              </p>
-            </div>
-
-            {/* Quantity */}
-            <div className="mt-7">
-
-              <p className="mb-3 text-sm font-bold text-gray-900">
-                Quantity
-              </p>
-
-              <div className="flex w-fit items-center overflow-hidden rounded-full border border-gray-200">
-
-                {/* Decrease */}
-                <button
-                  type="button"
-                  onClick={() =>
-                    setQuantity((current) =>
-                      Math.max(1, current - 1)
-                    )
-                  }
-                  className="p-3 text-gray-600 transition hover:bg-pink-50 hover:text-pink-600"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus size={17} />
-                </button>
-
-                {/* Quantity */}
-                <span className="min-w-12 text-center text-sm font-bold">
-                  {quantity}
+          <div className="mt-7 grid border border-[#e4dfd2] bg-[#f7f4ec] lg:grid-cols-2">
+            <div className="relative min-h-[360px] overflow-hidden bg-[#eee8dc] sm:min-h-[520px]">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {product.isPopular && (
+                <span className="absolute left-5 top-5 bg-[#fbfaf7] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#a33c55]">
+                  A local favourite
                 </span>
+              )}
+            </div>
 
-                {/* Increase */}
+            <div className="flex flex-col justify-center p-7 sm:p-12 lg:p-14">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
+                {product.category} · made in small batches
+              </p>
+              <h1 className="display-font mt-3 text-4xl leading-tight text-[#1d1d18] sm:text-5xl">
+                {product.name}
+              </h1>
+
+              <div className="mt-5 flex items-center gap-2 text-sm text-[#68665d]">
+                <Star size={16} className="fill-[#d1a353] text-[#d1a353]" />
+                <span className="font-semibold text-[#1d1d18]">
+                  {product.rating}
+                </span>
+                <span>out of 5</span>
+              </div>
+
+              <p className="mt-6 max-w-lg text-[15px] leading-7 text-[#68665d]">
+                {product.description} Churned fresh and packed cold, ready for
+                a quiet treat or a table full of friends.
+              </p>
+
+              <div className="mt-8 border-y border-[#dfd9cb] py-5">
+                <div className="flex items-center justify-between gap-5">
+                  <div>
+                    <p className="text-2xl font-bold text-[#1d1d18]">
+                      ₹{product.price * quantity}
+                    </p>
+                    <p className="mt-1 text-xs text-[#898579]">
+                      ₹{product.price} per scoop
+                    </p>
+                  </div>
+                  <div className="flex items-center border border-[#d9d4c8]">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQuantity((current) => Math.max(1, current - 1))
+                      }
+                      className="p-3 text-[#5d5b53] transition hover:bg-[#eee8dc]"
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <span className="min-w-10 text-center text-sm font-bold">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((current) => current + 1)}
+                      className="p-3 text-[#5d5b53] transition hover:bg-[#eee8dc]"
+                      aria-label="Increase quantity"
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() =>
-                    setQuantity((current) => current + 1)
-                  }
-                  className="p-3 text-gray-600 transition hover:bg-pink-50 hover:text-pink-600"
-                  aria-label="Increase quantity"
+                  onClick={() => {
+                    addToCart(product, quantity);
+                    setShowToast(true);
+                  }}
+                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#c64b70] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
                 >
-                  <Plus size={17} />
+                  <ShoppingBag size={17} />
+                  Add to bag
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setIsWishlisted((current) => !current)}
+                  aria-pressed={isWishlisted}
+                  aria-label={isWishlisted ? "Remove from favourites" : "Save to favourites"}
+                  className="border border-[#d9d4c8] p-3.5 text-[#5d5b53] transition hover:border-[#d94f70] hover:text-[#d94f70]"
+                >
+                  <Heart
+                    size={18}
+                    className={isWishlisted ? "fill-[#d94f70] text-[#d94f70]" : ""}
+                  />
+                </button>
+              </div>
 
+              <div className="mt-6 flex items-start gap-2 text-xs leading-5 text-[#77746a]">
+                <Check size={15} className="mt-0.5 shrink-0 text-[#c64b70]" />
+                <span>Made fresh daily · Delivered chilled across Kolkata</span>
               </div>
             </div>
-
-            {/* Actions */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-
-              {/* Add to Cart */}
-              <button
-                type="button"
-                onClick={() => {
-                  addToCart(product, quantity);
-                  setShowToast(true);
-                }}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-pink-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700"
-              >
-                <ShoppingCart size={18} />
-                Add to Cart
-              </button>
-
-              {/* Wishlist */}
-              <button
-                type="button"
-                aria-label="Add to wishlist"
-                className="flex items-center justify-center rounded-full border border-pink-200 px-5 py-3.5 text-pink-600 transition hover:bg-pink-50"
-              >
-                <Heart size={19} />
-              </button>
-
-            </div>
-
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="border-t border-[#e8e4da] bg-[#f7f4ec] px-5 py-16 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1180px]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
+            For another day
+          </p>
+          <h2 className="display-font mt-2 text-4xl text-[#1d1d18]">
+            You might also like
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {suggestions.map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

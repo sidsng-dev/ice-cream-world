@@ -9,6 +9,7 @@ export const products: Product[] = [
     price: 120,
     rating: 4.9,
     emoji: "🍫",
+    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85",
     isPopular: true,
   },
   {
@@ -19,6 +20,7 @@ export const products: Product[] = [
     price: 110,
     rating: 4.8,
     emoji: "🍓",
+    image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85",
     isPopular: true,
   },
   {
@@ -29,6 +31,7 @@ export const products: Product[] = [
     price: 115,
     rating: 4.7,
     emoji: "🥭",
+    image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 4,
@@ -38,6 +41,7 @@ export const products: Product[] = [
     price: 125,
     rating: 4.9,
     emoji: "🍪",
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 5,
@@ -47,6 +51,7 @@ export const products: Product[] = [
     price: 100,
     rating: 4.6,
     emoji: "🍦",
+    image: "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 6,
@@ -56,6 +61,7 @@ export const products: Product[] = [
     price: 130,
     rating: 4.8,
     emoji: "🍨",
+    image: "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85",
     isPopular: true,
   },
   {
@@ -66,6 +72,7 @@ export const products: Product[] = [
     price: 145,
     rating: 4.9,
     emoji: "🫐",
+    image: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 8,
@@ -75,5 +82,6 @@ export const products: Product[] = [
     price: 135,
     rating: 4.7,
     emoji: "🌿",
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
   },
 ];

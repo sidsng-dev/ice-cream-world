@@ -2,34 +2,34 @@ import CategoryCard from "./CategoryCard";
 
 const categories = [
   {
-    name: "Scoops",
+    name: "All flavours",
     icon: "🍨",
-    description: "Classic favourites",
+    description: "The whole cabinet",
+    category: "All",
   },
   {
-    name: "Sundaes",
+    name: "Classic",
     icon: "🍧",
-    description: "Loaded with toppings",
+    description: "Old-school comforts",
+    category: "Classic",
   },
   {
-    name: "Milkshakes",
-    icon: "🥤",
-    description: "Thick & creamy",
+    name: "Chocolate",
+    icon: "🍫",
+    description: "For the cocoa fans",
+    category: "Chocolate",
   },
   {
-    name: "Ice Cream Cakes",
-    icon: "🍰",
-    description: "Made for celebrations",
+    name: "Fruit",
+    icon: "🍓",
+    description: "Bright & seasonal",
+    category: "Fruit",
   },
   {
-    name: "Waffles",
-    icon: "🧇",
-    description: "Warm & delicious",
-  },
-  {
-    name: "Cones",
-    icon: "🍦",
-    description: "Crispy & creamy",
+    name: "Something special",
+    icon: "🫐",
+    description: "A little unexpected",
+    category: "Special",
   },
 ];
 
@@ -57,13 +57,14 @@ const Categories = () => {
         </div>
 
         {/* Categories */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-0 border-y border-[#e6e1d5] sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((category) => (
             <CategoryCard
               key={category.name}
               name={category.name}
               icon={category.icon}
               description={category.description}
+              to={category.category === "All" ? "/menu" : `/menu?category=${category.category}`}
             />
           ))}
         </div>

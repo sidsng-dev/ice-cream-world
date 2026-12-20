@@ -7,13 +7,13 @@ interface ToastProps {
 
 const Toast = ({ message, onClose }: ToastProps) => {
   return (
-    <div className="fixed right-5 top-24 z-[100] flex w-[calc(100%-2.5rem)] max-w-sm items-center gap-3 rounded-2xl border border-green-100 bg-white px-4 py-3 shadow-xl">
+    <div className="fixed right-5 top-24 z-[100] flex w-[calc(100%-2.5rem)] max-w-sm items-center gap-3 rounded-2xl border border-[#f0d8df] bg-[#fff9f0] px-4 py-3 shadow-xl">
 
       {/* Success Icon */}
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#faeaef]">
         <Check
           size={18}
-          className="text-green-600"
+          className="text-[#c64b70]"
         />
       </div>
 
@@ -26,7 +26,7 @@ const Toast = ({ message, onClose }: ToastProps) => {
       <button
         type="button"
         onClick={onClose}
-        className="rounded-full p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+        className="rounded-full p-1.5 text-gray-400 transition hover:bg-[#faeaef] hover:text-[#c64b70]"
         aria-label="Close notification"
       >
         <X size={17} />

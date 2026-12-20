@@ -13,14 +13,15 @@ const Newsletter = () => {
       return;
     }
 
-    setMessage("Thanks for subscribing! 🍦");
-    setEmail("");
+    setMessage(
+      "Thanks for your interest — newsletter sign-ups aren't available just yet.",
+    );
   };
 
   return (
-    <section className="px-5 py-16 sm:px-8 lg:px-8">
+    <section className="border-t border-[#e8e4da] bg-[#fbfaf7] px-5 py-16 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-5xl overflow-hidden bg-[#b84d63] px-6 py-12 text-center sm:px-10 lg:px-16">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-white">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center border border-white/40 text-white">
           <Mail size={26} />
         </div>
 
@@ -28,8 +29,8 @@ const Newsletter = () => {
           Stay in the loop
         </p>
 
-        <h2 className="mt-2 text-3xl font-black text-white sm:text-4xl">
-          Get the Scoop! 🍦
+        <h2 className="display-font mt-2 text-4xl text-white sm:text-5xl">
+          A note from the scoop shop
         </h2>
 
         <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-pink-100 sm:text-base">
@@ -41,11 +42,12 @@ const Newsletter = () => {
           onSubmit={handleSubmit}
           className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row"
         >
-          <div className="flex flex-1 items-center rounded-full bg-white px-4">
+          <div className="flex flex-1 items-center bg-white px-4">
             <Mail size={18} className="shrink-0 text-gray-400" />
 
             <input
               type="email"
+              required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email address"
@@ -56,7 +58,7 @@ const Newsletter = () => {
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-gray-800"
+            className="flex items-center justify-center gap-2 bg-[#c64b70] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#a83f60]"
           >
             Subscribe
             <ArrowRight size={17} />
@@ -64,13 +66,13 @@ const Newsletter = () => {
         </form>
 
         {message && (
-          <p className="mt-4 text-sm font-medium text-white">
+          <p role="status" className="mt-4 text-sm font-medium text-white">
             {message}
           </p>
         )}
 
         <p className="mt-5 text-xs text-pink-100">
-          No spam. Just sweet updates. 💗
+          No spam. Just the occasional note from us.
         </p>
       </div>
     </section>

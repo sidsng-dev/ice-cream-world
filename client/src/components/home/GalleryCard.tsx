@@ -23,9 +23,9 @@ const GalleryCard = ({
         className="h-full min-h-64 w-full object-cover transition-transform duration-500 group-hover:scale-110"
       />
 
-      <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent transition-colors duration-300 group-hover:from-black/75" />
 
-      <div className="absolute inset-x-0 bottom-0 translate-y-2 p-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-300 group-hover:-translate-y-1">
         <p className="text-xs font-bold uppercase tracking-wider text-pink-200">
           {category}
         </p>

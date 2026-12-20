@@ -16,32 +16,35 @@ const Cart = () => {
     removeFromCart,
     clearCart,
   } = useCart();
+  const deliveryFee = cartTotal >= 499 ? 0 : 49;
+  const weekendDiscount = cartTotal >= 499 ? Math.round(cartTotal * 0.2) : 0;
+  const amountToFreeDelivery = Math.max(0, 499 - cartTotal);
 
   // Empty Cart
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-[70vh] bg-pink-50 px-5 py-16 sm:px-8">
+      <div className="min-h-[70vh] bg-[#f4efe3] px-5 py-16 sm:px-8">
         <div className="mx-auto flex max-w-2xl flex-col items-center justify-center text-center">
 
-          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-sm">
+          <div className="flex h-20 w-20 items-center justify-center border border-[#dfd5c1] bg-[#fbfaf7]">
             <ShoppingBag
-              size={42}
-              className="text-pink-600"
+              size={34}
+              className="text-[#a33c55]"
             />
           </div>
 
-          <h1 className="mt-6 text-3xl font-black text-gray-900">
-            Your Cart is Empty
+          <h1 className="display-font mt-6 text-4xl text-[#1d1d18]">
+            Your bag is taking a breather.
           </h1>
 
           <p className="mt-3 max-w-md text-sm leading-6 text-gray-500">
-            Looks like you haven't added any delicious
-            ice cream yet. Let's fix that! 🍦
+            No scoops in here yet. Browse the cabinet and find something
+            worth sharing.
           </p>
 
           <Link
             to="/menu"
-            className="mt-7 rounded-full bg-pink-600 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700"
+            className="mt-7 bg-[#c64b70] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#a83f60]"
           >
             Explore Flavours
           </Link>
@@ -52,21 +55,21 @@ const Cart = () => {
   }
 
   return (
-    <div className="min-h-screen bg-pink-50 px-5 py-10 sm:px-8 lg:py-14">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen bg-[#fbfaf7] px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
+      <div className="mx-auto max-w-[1180px]">
 
         {/* Header */}
         <div className="mb-8">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-pink-600">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a33c55]">
             Your order
           </p>
 
-          <h1 className="mt-2 text-3xl font-black text-gray-900 sm:text-4xl">
-            Shopping Cart 🛒
+          <h1 className="display-font mt-2 text-4xl text-[#1d1d18] sm:text-5xl">
+            Your little ice cream haul
           </h1>
 
           <p className="mt-2 text-sm text-gray-500">
-            Review your delicious selections before checkout.
+            Your scoops are packed. Check your order before arranging delivery.
           </p>
         </div>
 
@@ -78,29 +81,27 @@ const Cart = () => {
             {cartItems.map((item) => (
               <div
                 key={item.product.id}
-                className="flex flex-col gap-5 rounded-3xl bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+                className="flex flex-col gap-5 border-b border-[#e4dfd2] bg-[#fbfaf7] py-5 sm:flex-row sm:items-center"
               >
 
                 {/* Product Visual */}
                 <Link
                   to={`/product/${item.product.id}`}
-                  className="flex h-28 w-full shrink-0 items-center justify-center rounded-2xl bg-pink-50 sm:w-28"
+                  className="h-32 w-full shrink-0 overflow-hidden bg-[#eee8dc] sm:h-28 sm:w-28"
                 >
-                  <span className="text-6xl">
-                    {item.product.emoji}
-                  </span>
+                  <img src={item.product.image} alt={item.product.name} className="h-full w-full object-cover" />
                 </Link>
 
                 {/* Product Info */}
                 <div className="min-w-0 flex-1">
 
-                  <p className="text-xs font-bold uppercase tracking-wider text-pink-600">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#a33c55]">
                     {item.product.category}
                   </p>
 
                   <Link
                     to={`/product/${item.product.id}`}
-                    className="mt-1 block text-lg font-bold text-gray-900 hover:text-pink-600"
+                    className="display-font mt-1 block text-[22px] text-[#1d1d18] hover:text-[#a33c55]"
                   >
                     {item.product.name}
                   </Link>
@@ -117,7 +118,7 @@ const Cart = () => {
                     Quantity
                   </p>
 
-                  <div className="flex w-fit items-center overflow-hidden rounded-full border border-gray-200">
+                  <div className="flex w-fit items-center border border-[#d9d4c8]">
 
                     <button
                       type="button"
@@ -127,13 +128,13 @@ const Cart = () => {
                           item.quantity - 1
                         )
                       }
-                      className="p-2.5 text-gray-600 transition hover:bg-pink-50 hover:text-pink-600"
+                      className="p-2.5 text-[#5d5b53] transition hover:bg-[#eee8dc]"
                       aria-label={`Decrease ${item.product.name} quantity`}
                     >
                       <Minus size={16} />
                     </button>
 
-                    <span className="min-w-10 text-center text-sm font-bold text-gray-900">
+                    <span className="min-w-10 text-center text-sm font-bold text-[#1d1d18]">
                       {item.quantity}
                     </span>
 
@@ -145,7 +146,7 @@ const Cart = () => {
                           item.quantity + 1
                         )
                       }
-                      className="p-2.5 text-gray-600 transition hover:bg-pink-50 hover:text-pink-600"
+                      className="p-2.5 text-[#5d5b53] transition hover:bg-[#eee8dc]"
                       aria-label={`Increase ${item.product.name} quantity`}
                     >
                       <Plus size={16} />
@@ -162,7 +163,7 @@ const Cart = () => {
                       Item Total
                     </p>
 
-                    <p className="mt-1 text-lg font-black text-gray-900">
+                    <p className="mt-1 text-lg font-bold text-[#1d1d18]">
                       ₹{item.product.price * item.quantity}
                     </p>
                   </div>
@@ -173,7 +174,7 @@ const Cart = () => {
                     onClick={() =>
                       removeFromCart(item.product.id)
                     }
-                    className="rounded-full p-2.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
+                    className="p-2.5 text-[#898579] transition hover:bg-red-50 hover:text-red-500"
                     aria-label={`Remove ${item.product.name} from cart`}
                   >
                     <Trash2 size={18} />
@@ -189,7 +190,7 @@ const Cart = () => {
               <button
                 type="button"
                 onClick={clearCart}
-                className="text-sm font-semibold text-gray-500 transition hover:text-red-500"
+                className="text-sm font-semibold text-[#898579] transition hover:text-red-500"
               >
                 Clear Cart
               </button>
@@ -198,11 +199,16 @@ const Cart = () => {
           </div>
 
           {/* Order Summary */}
-          <aside className="h-fit rounded-3xl bg-white p-6 shadow-sm lg:sticky lg:top-28">
+          <aside className="h-fit border border-[#e4dfd2] bg-[#f7f4ec] p-6 lg:sticky lg:top-28">
 
-            <h2 className="text-xl font-black text-gray-900">
-              Order Summary
+            <h2 className="display-font text-2xl text-[#1d1d18]">
+              A quick recap
             </h2>
+            {amountToFreeDelivery > 0 && (
+              <p className="mt-3 border-l-2 border-[#a33c55] pl-3 text-xs leading-5 text-[#68665d]">
+                Add ₹{amountToFreeDelivery} more for free delivery.
+              </p>
+            )}
 
             <div className="mt-6 space-y-4">
 
@@ -211,29 +217,41 @@ const Cart = () => {
                   Subtotal
                 </span>
 
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold text-[#1d1d18]">
                   ₹{cartTotal}
                 </span>
               </div>
+
+              {weekendDiscount > 0 && (
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-500">
+                    Weekend offer (20%)
+                  </span>
+
+                  <span className="font-semibold text-[#b74466]">
+                    −₹{weekendDiscount}
+                  </span>
+                </div>
+              )}
 
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">
                   Delivery
                 </span>
 
-                <span className="font-semibold text-green-600">
-                  FREE
+                <span className="font-semibold text-[#b74466]">
+                {deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`}
                 </span>
               </div>
 
               <div className="border-t border-gray-100 pt-4">
                 <div className="flex justify-between">
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-[#1d1d18]">
                     Total
                   </span>
 
-                  <span className="text-2xl font-black text-pink-600">
-                    ₹{cartTotal}
+                  <span className="text-2xl font-bold text-[#1d1d18]">
+                    ₹{cartTotal - weekendDiscount + deliveryFee}
                   </span>
                 </div>
               </div>
@@ -241,16 +259,16 @@ const Cart = () => {
             </div>
 
             {/* Checkout */}
-            <button
-              type="button"
-              className="mt-7 w-full rounded-full bg-pink-600 py-3.5 text-sm font-bold text-white transition hover:bg-pink-700"
+            <a
+              href="tel:+919876543210"
+              className="mt-7 block w-full bg-[#c64b70] py-3.5 text-center text-sm font-bold text-white transition hover:bg-[#a83f60]"
             >
-              Proceed to Checkout
-            </button>
+              Call to arrange delivery
+            </a>
 
             <Link
               to="/menu"
-              className="mt-3 block text-center text-sm font-semibold text-gray-500 transition hover:text-pink-600"
+              className="mt-3 block text-center text-sm font-semibold text-[#77746a] transition hover:text-[#a33c55]"
             >
               ← Continue Shopping
             </Link>

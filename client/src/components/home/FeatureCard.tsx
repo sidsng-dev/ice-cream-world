@@ -12,9 +12,9 @@ const FeatureCard = ({
   description,
 }: FeatureCardProps) => {
   return (
-    <div className="group border-r border-[#daddce] px-5 py-6 text-left sm:px-8">
+    <div className="group border-r border-[#f0d8df] px-5 py-6 text-left sm:px-8">
 
-      <div className="flex h-12 w-12 items-center justify-center border border-[#ccd1be] text-[#6f7559]">
+      <div className="flex h-12 w-12 items-center justify-center border border-[#edcbd5] text-[#c64b70]">
         {icon}
       </div>
 
